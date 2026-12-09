@@ -137,7 +137,8 @@
       "qs": "6.17.1",
       "proxy-addr": "2.0.8",
       "body-parser": "2.4.0",
-      "esbuild": "0.28.2"
+      "esbuild": "0.28.2",
+      "cross-spawn": "7.1.2"
     }
   },
   "overrides": {
@@ -148,6 +149,7 @@
     "qs": "6.17.1",
     "proxy-addr": "2.0.8",
     "body-parser": "2.4.0",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "cross-spawn": "7.1.2"
   }
 }
