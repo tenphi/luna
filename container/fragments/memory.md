@@ -8,13 +8,13 @@ The `<hot-memory>` block already in your prompt is `users/shared` plus the curre
 
 ## Reading
 
-| Want                                                              | Call                         |
-| ----------------------------------------------------------------- | ---------------------------- |
-| Anything about the user, their people, their history, their files | `memory_recall {query}`      |
-| One page, document or fact in full                                | `memory_read {slug}`         |
+| Want                                                              | Call                                       |
+| ----------------------------------------------------------------- | ------------------------------------------ |
+| Anything about the user, their people, their history, their files | `memory_recall {query}`                    |
+| One page, document or fact in full                                | `memory_read {slug}`                       |
 | What happened, in date order                                      | `memory_timeline {timeline, since, until}` |
-| A briefing on a subject with history, assembled to fit a budget   | `memory_context {query}`     |
-| Orienting in the folder structure                                 | `memory_list {folder}`       |
+| A briefing on a subject with history, assembled to fit a budget   | `memory_context {query}`                   |
+| Orienting in the folder structure                                 | `memory_list {folder}`                     |
 
 `memory_recall` is the default. Its results carry **page and line addresses**, so a claim taken from them can be cited — and a claim you cannot find in them should not be made.
 
@@ -24,8 +24,10 @@ To send an original image, PDF or other stored file, use `send_file {memory: doc
 
 - `ok` — results found.
 - `empty` — memory genuinely holds nothing on this. You may say so.
-- `degraded` — part of the search was unavailable. **Absence proves nothing.** Do not tell the user they never mentioned something.
+- `degraded` — this search may be incomplete, and its `degraded` list says why. **Absence proves nothing.** Do not tell the user they never mentioned something. The results it did return are still usable.
 - An error saying memory is not answering — an outage, not an empty memory. Say memory is unavailable and answer from this conversation only.
+
+`degraded` describes one search, not memory as a whole. Any result, whatever its status, means memory is up and answering; only that error is an outage. So never answer "is memory available?" with "partially" because a search came back degraded. Name what was incomplete instead: `graph_traversal_limited` means a very connected subject hit a traversal bound, which is normal for the people at the centre of memory; a `partial_*_index` reason means part of memory's index needs repair; `no_*` and `*_failed` reasons mean a model or index was missing for this search.
 
 A `warnings` entry with `type: "model_fallback"` (a `warning:` line in compact recall, a `<memory_fallback>` note in automatic recall) means memory could not reach its usual model provider and ran that call on its backup, for example the API key when the ChatGPT subscription hit a usage limit. The result is complete and `status` still applies. **Tell the user in one short sentence in your reply**, using its `message` for what fell back and why; do not repeat it for another call in the same reply.
 

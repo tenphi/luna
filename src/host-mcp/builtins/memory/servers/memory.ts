@@ -12,9 +12,11 @@
  * - **It is called memory, never Akno.** A model reasons about a faculty it has; a product name
  *   is not a fact it can use, and "the memory layer says" invites it to hedge about its own recall.
  * - **`status` is described everywhere it appears.** `empty` means the knowledge base genuinely
- *   has nothing and the agent may say so; `degraded` means part of the search stack was missing,
- *   so absence proves nothing. An agent that cannot tell those apart eventually tells the user
- *   they never mentioned something they did.
+ *   has nothing and the agent may say so; `degraded` means this search may be incomplete, so
+ *   absence proves nothing. An agent that cannot tell those apart eventually tells the user
+ *   they never mentioned something they did. `degraded` is per search, not a verdict on memory:
+ *   read as "part of the search was unavailable", a bounded traversal of a busy subject became a
+ *   report to the owner that memory was only partly available.
  */
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -531,8 +533,9 @@ export function createMemoryMcpServer(): McpServer {
         'Search memory before answering anything about the user, their history, their people or their ' +
         'files. Results carry page and line addresses, so a claim taken from them can be cited and a ' +
         'claim absent from them should not be made. Read `status`: "empty" means memory genuinely holds ' +
-        'nothing on this and you may say so; "degraded" means part of the search was unavailable, so ' +
-        'absence proves nothing. A `model_fallback` warning means memory ran a model call on its backup ' +
+        'nothing on this and you may say so; "degraded" means this search may be incomplete, for the ' +
+        'reasons it lists, so absence proves nothing. It describes this search, not whether memory ' +
+        'works: any result means memory is available. A `model_fallback` warning means memory ran a model call on its backup ' +
         'provider: the result stands, but tell the user in one short sentence. In question mode ' +
         '`coverage` says which parts of the question the results actually answer — do not answer the ' +
         'parts marked false. Anything under `superseded` is ' +
