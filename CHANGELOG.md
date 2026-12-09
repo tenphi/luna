@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.20
+
+### Patch Changes
+
+- [#17](https://github.com/tenphi/luna/pull/17) [`6919fef`](https://github.com/tenphi/luna/commit/6919fef6a1179d9d8b666f8bea2ac0ae705c4fce) Thanks [@tenphi](https://github.com/tenphi)! - Pin `cross-spawn` 7.1.2, which the MCP SDK pulls in, in place of 7.0.6. Three advisories published for 7.0.x (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh and a third fixed in 7.1.1) cover command and argument injection when spawning on Windows. Luna runs only on macOS, but the production audit gate failed on them, and the shipped npm shrinkwrap now carries the patched version.
+
+- [#16](https://github.com/tenphi/luna/pull/16) [`b4a8eda`](https://github.com/tenphi/luna/commit/b4a8eda883356ef1d77fc2c92eae9ffe584a94db) Thanks [@tenphi](https://github.com/tenphi)! - Asked whether memory is available, Luna no longer answers "partially" because one search came back degraded. Its memory guidance described `degraded` as "part of the search was unavailable", so a search for a well-connected person, which normally stops at a traversal bound, was reported to the owner as memory being partly down. Luna now treats `degraded` as a property of that one search: absence still proves nothing, any result means memory is up, and it names what was incomplete instead.
+
 ## 0.1.19
 
 ### Patch Changes
